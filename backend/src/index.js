@@ -37,6 +37,12 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
+app.get('/health' , (req,res)=>{
+  res.send.status(200).json({
+    status:"OK",
+    time:new Date()
+  });
+});
 server.listen(PORT, () => {
   console.log("server is running on PORT:" + PORT);
   connectDB();
